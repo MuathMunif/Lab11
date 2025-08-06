@@ -1,0 +1,27 @@
+package seu.lab11.Repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+import seu.lab11.Model.Post;
+
+import java.time.LocalDate;
+import java.util.Date;
+import java.util.List;
+
+@Repository
+public interface PostRepository extends JpaRepository<Post, Integer> {
+
+    Post findPostById(Integer id);
+
+    //Extra
+
+    List<Post> findPostByTitle(String title);
+
+    List<Post> findPostByCategoryId(Integer categoryId);
+
+    @Query("select p from Post p where p.userId = ?1 ")
+    List<Post> getPostByUserId(Integer userId);
+
+    List<Post> findPostByPublishDateBefore(LocalDate publishDate);
+}
